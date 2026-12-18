@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PantryChef.Views.UserDashboardPage"
+             Title="Chef Dashboard"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             MaximumWidthRequest="960">
+
+            <!-- Welcome Banner -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Welcome, Chef!"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                <Label Text="Explore ingredients, discover recipes, and manage your grocery planning."
+                       FontSize="14"
+                       TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+
+            <!-- Ingredients Card -->
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🥕  Pantry Ingredients"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="View and manage available kitchen ingredients."
+                           FontSize="13"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <Button Text="Manage Ingredients"
+                            Style="{StaticResource SecondaryBtn}"
+                            Clicked="OnIngredientsClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recipes Card -->
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📖  Recipes"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="Browse available recipes and their ingredients."
+                           FontSize="13"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <Button Text="View Recipes"
+                            Style="{StaticResource SecondaryBtn}"
+                            Clicked="OnRecipesClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Grocery List Card -->
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🛒  Grocery List"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="Prepare and view your grocery list."
+                           FontSize="13"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <Button Text="Open Grocery List"
+                            Style="{StaticResource PrimaryBtn}"
+                            Clicked="OnGroceryListClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sign Out -->
+            <Button Text="Log Out"
+                    Style="{StaticResource SecondaryBtn}"
+                    HorizontalOptions="Start"
+                    WidthRequest="140"
+                    Clicked="OnLogoutClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

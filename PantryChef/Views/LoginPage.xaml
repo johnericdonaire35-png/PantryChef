@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PantryChef.Views.LoginPage"
+             Title="Login"
+             BackgroundColor="{StaticResource PageBg}"
+             Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="20" VerticalOptions="Center" MaximumWidthRequest="440">
+
+            <!-- Brand Header -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Label Text="🍳" FontSize="44" HorizontalOptions="Center" />
+                <Label Text="PantryChef"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       HorizontalOptions="Center" />
+                <Label Text="Smart pantry tracking &amp; grocery planning"
+                       FontSize="14"
+                       TextColor="{StaticResource TextMuted}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Login Card -->
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Sign in to your kitchen"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Username" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Border BackgroundColor="{StaticResource InputBg}"
+                                Stroke="{StaticResource CardStroke}"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12,2">
+                            <Entry Placeholder="e.g. admin or chef"
+                                   Text="{Binding Username}"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Password" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Border BackgroundColor="{StaticResource InputBg}"
+                                Stroke="{StaticResource CardStroke}"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12,2">
+                            <Entry Placeholder="Enter your password"
+                                   IsPassword="True"
+                                   Text="{Binding Password}"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding StatusMessage}"
+                           FontSize="13"
+                           TextColor="#FF6B6B"
+                           HorizontalOptions="Center" />
+
+                    <Button Text="Log In"
+                            Style="{StaticResource PrimaryBtn}"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Demo Hint -->
+            <Label Text="Demo: admin / admin123  •  chef / chef123"
+                   FontSize="12"
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

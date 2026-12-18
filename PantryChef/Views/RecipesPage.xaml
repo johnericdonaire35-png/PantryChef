@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PantryChef.Views.RecipesPage"
+             Title="Recipes"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Button Text="← Back to Dashboard"
+                    HorizontalOptions="Start"
+                    Clicked="OnBackToDashboardClicked" />
+
+            <Label Text="Recipe Management"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}" />
+
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Add or Update Recipe"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Recipe name"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Entry x:Name="PrepEntry"
+                           Placeholder="Preparation time (minutes)"
+                           Keyboard="Numeric"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Editor x:Name="InstructionsEditor"
+                            Placeholder="Recipe instructions"
+                            AutoSize="TextChanges"
+                            HeightRequest="120"
+                            TextColor="{StaticResource TextPrimary}" />
+
+
+                    <Label Text="Recipe Ingredients"
+       FontSize="16"
+       FontAttributes="Bold"
+       TextColor="{StaticResource TextPrimary}" />
+
+                    <Picker x:Name="IngredientPicker"
+        Title="Select an ingredient"
+        ItemDisplayBinding="{Binding Name}"
+        TextColor="{StaticResource TextPrimary}" />
+
+                    <Entry x:Name="QuantityEntry"
+       Placeholder="Required quantity"
+       Keyboard="Numeric"
+       TextColor="{StaticResource TextPrimary}" />
+
+                    <Button Text="+ Add Ingredient"
+        Style="{StaticResource SecondaryBtn}"
+        Clicked="OnAddIngredientClicked" />
+
+                    <CollectionView x:Name="SelectedIngredientsList"
+                HeightRequest="180"
+                SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto,Auto"
+                  Padding="6"
+                  ColumnSpacing="10">
+
+                                    <Label Text="{Binding Name}"
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                                    <Label Grid.Column="1"
+                       Text="{Binding Quantity}"
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                                    <Button Grid.Column="2"
+                        Text="Remove"
+                        Style="{StaticResource SecondaryBtn}"
+                        CommandParameter="{Binding .}"
+                        Clicked="OnRemoveIngredientClicked" />
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+
+
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Save Recipe"
+                                Style="{StaticResource PrimaryBtn}"
+                                Clicked="OnSaveRecipeClicked" />
+
+                        <Button Text="Clear"
+                                Style="{StaticResource SecondaryBtn}"
+                                Clicked="OnClearClicked" />
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Saved Recipes"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}" />
+
+            <CollectionView x:Name="RecipesList"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource PantryCard}"
+                                Margin="0,0,0,10">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="{Binding Title}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}" />
+
+                                <Label Text="{Binding PrepMinutes, StringFormat='Preparation: {0} minutes'}"
+                                       TextColor="{StaticResource TextMuted}" />
+
+                                <Label Text="{Binding Instructions}"
+                                       TextColor="{StaticResource TextPrimary}" />
+
+                                <HorizontalStackLayout Spacing="10">
+
+                                    <Button Text="Edit"
+                                            Style="{StaticResource SecondaryBtn}"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnEditRecipeClicked" />
+
+                                    <Button Text="Delete"
+                                            Style="{StaticResource SecondaryBtn}"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnDeleteRecipeClicked" />
+
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

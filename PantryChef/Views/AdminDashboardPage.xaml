@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PantryChef.Views.AdminDashboardPage"
+             Title="Admin Dashboard"
+             BackgroundColor="{StaticResource PageBg}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" MaximumWidthRequest="960">
+
+            <!-- Welcome Banner -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Kitchen Overview"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+                <Label Text="Manage pantry stock, recipes, and grocery planning from one place."
+                       FontSize="14"
+                       TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+
+            <!-- KPI Row -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                <Border Grid.Column="0" Style="{StaticResource PantryCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="INGREDIENTS" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding IngredientCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
+                        <Label Text="Tracked in SQLite" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource PantryCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="RECIPES" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding RecipeCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Ready to plan" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource PantryCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="LOW STOCK" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding LowStockCount}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource AccentAmber}" />
+                        <Label Text="At or below threshold" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Quick Actions Card -->
+            <Border Style="{StaticResource PantryCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Quick Actions" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <Button Grid.Column="0" Text="🥕  Ingredients" Style="{StaticResource SecondaryBtn}" Clicked="OnIngredientsClicked" />
+                        <Button Grid.Column="1" Text="📖  Recipes" Style="{StaticResource SecondaryBtn}" Clicked="OnRecipesClicked" />
+                        <Button Grid.Column="2" Text="🛒  Grocery List" Style="{StaticResource PrimaryBtn}" Clicked="OnGroceryListClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sign Out -->
+            <Button Text="Log Out"
+                    Style="{StaticResource SecondaryBtn}"
+                    HorizontalOptions="Start"
+                    WidthRequest="140"
+                    Clicked="OnLogoutClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PantryChef.Models"
+             x:Class="PantryChef.Views.GroceryListPage"
+             Title="Grocery List">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Button Text="← Back to Dashboard"
+            HorizontalOptions="Start"
+            Clicked="OnBackToDashboardClicked" />
+            
+            <Label Text="Grocery List Planner" FontSize="24" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Load Recipes" Command="{Binding LoadRecipesCommand}" />
+                <Button Text="Generate List" Command="{Binding GenerateGroceryListCommand}" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Recipes}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:SelectableRecipeItem">
+                        <HorizontalStackLayout Spacing="8" Padding="4">
+                            <CheckBox IsChecked="{Binding IsSelected}" />
+                            <Label Text="{Binding Title}" VerticalOptions="Center" />
+                            <Label Text="{Binding PrepMinutes, StringFormat='({0} min)'}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <CollectionView ItemsSource="{Binding GroceryItems}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:GroceryListItemDto">
+                        <VerticalStackLayout Padding="6">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding ShortfallQuantity, StringFormat='Need to buy: {0}'}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

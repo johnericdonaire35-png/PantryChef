@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PantryChef.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:PantryChef.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="PantryChef">
+
+    <ShellContent
+        Title="Login"
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <ShellContent
+        Title="Register"
+        Route="RegisterPage"
+        ContentTemplate="{DataTemplate views:RegisterPage}" />
+
+    <ShellContent
+        Title="Dashboard"
+        Route="UserDashboardPage"
+        ContentTemplate="{DataTemplate views:UserDashboardPage}" />
+
+    <ShellContent
+        Title="Admin"
+        Route="AdminDashboardPage"
+        ContentTemplate="{DataTemplate views:AdminDashboardPage}" />
+
+    <ShellContent
+        Title="Ingredients"
+        Route="IngredientsPage"
+        ContentTemplate="{DataTemplate views:IngredientsPage}" />
+
+    <ShellContent
+        Title="Recipes"
+        Route="RecipesPage"
+        ContentTemplate="{DataTemplate views:RecipesPage}" />
+
+    <ShellContent
+        Title="Grocery List"
+        Route="GroceryListPage"
+        ContentTemplate="{DataTemplate views:GroceryListPage}" />
+
+</Shell>
